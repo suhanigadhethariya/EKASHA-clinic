@@ -1,0 +1,460 @@
+/******************************************************************
+Templater Name: Aesthetic
+Description: Aesthetic medical template
+Author: Colorib
+Author URI: https://colorlib.com/
+Version: 1.0
+Created: Colorib
+******************************************************************/
+/*------------------------------------------------------------------
+[Table of contents]
+
+1.  Template default CSS
+	1.1	Variables
+	1.2	Mixins
+	1.3	Flexbox
+	1.4	Reset
+2.  Helper Css
+3.  Header Section
+4.  Hero Section
+5.  Consultation Section
+6.  Banner Section
+7.  Chooseus Section
+8.  Team Section
+9.  Gallery
+10.  Footer Style
+-------------------------------------------------------------------*/
+
+/*----------------------------------------*/
+/* Template default CSS
+/*----------------------------------------*/
+html,
+body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0;
+  color: #111111;
+  font-weight: 400;
+  font-family: 'Poppins', sans-serif;
+}
+
+h1 {
+  font-size: 70px;
+}
+
+h2 {
+  font-size: 36px;
+}
+
+h3 {
+  font-size: 30px;
+}
+
+h4 {
+  font-size: 24px;
+}
+
+h5 {
+  font-size: 18px;
+}
+
+h6 {
+  font-size: 16px;
+}
+
+p {
+  font-size: 15px;
+  font-family: 'Poppins', sans-serif;
+  color: #666666;
+  font-weight: 400;
+  line-height: 25px;
+  margin: 0 0 15px 0;
+}
+
+img {
+  max-width: 100%;
+}
+
+input:focus,
+select:focus,
+button:focus,
+textarea:focus {
+  outline: none;
+}
+
+a:hover,
+a:focus {
+  text-decoration: none;
+  outline: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  padding: 0;
+  margin: 0;
+}
+
+/*---------------------
+  Helper CSS
+-----------------------*/
+.section-title {
+  margin-bottom: 45px;
+
+  span {
+    font-size: 15px;
+    color: #888888;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    color: $heading-color;
+    font-weight: 700;
+    margin-top: 8px;
+  }
+}
+
+.set-bg {
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: top center;
+}
+
+.spad {
+  padding-top: 100px;
+  padding-bottom: 100px;
+}
+
+.text-white h1,
+.text-white h2,
+.text-white h3,
+.text-white h4,
+.text-white h5,
+.text-white h6,
+.text-white p,
+.text-white span,
+.text-white li,
+.text-white a {
+  color: #fff;
+}
+
+/* buttons */
+.primary-btn {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 500;
+  padding: 12px 30px 10px;
+  text-transform: uppercase;
+  color: $heading-color;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 2px solid #13a2b7;
+  border-radius: 5px;
+
+  &.normal-btn {
+    background: $primary-color;
+    color: $white-color;
+    font-weight: 600;
+  }
+}
+
+.site-btn {
+  font-size: 15px;
+  color: $white-color;
+  background: $primary-color;
+  font-weight: 600;
+  border: none;
+  border-radius: 5px;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  padding: 14px 30px 12px;
+}
+
+/* Custom CAPTCHA */
+.captcha-box {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  background: #f4fafb;
+  border: 1px solid #d6eef3;
+  border-radius: 6px;
+}
+
+.captcha-canvas {
+  border-radius: 4px;
+  background: #1a3a40;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.25);
+  user-select: none;
+  -webkit-user-select: none;
+  flex-shrink: 0;
+}
+
+.captcha-refresh {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border: 1px solid #c3dfe5;
+  background: #ffffff;
+  border-radius: 50%;
+  cursor: pointer;
+  color: $primary-color;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s;
+  flex-shrink: 0;
+
+  &:hover {
+    background: $primary-color;
+    color: #ffffff;
+    border-color: $primary-color;
+  }
+}
+
+.captcha-input {
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 8px;
+  border: 1px solid #d6eef3;
+  border-radius: 4px;
+  font-size: 14px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  background: #ffffff;
+
+  &:focus {
+    border-color: $primary-color;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(19, 162, 183, 0.15);
+  }
+
+  &.captcha-error {
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 2px rgba(231, 76, 60, 0.15);
+  }
+}
+
+.captcha-box.captcha-compact .captcha-canvas {
+  width: 120px;
+  height: 38px;
+}
+
+.captcha-box.captcha-compact .captcha-input {
+  height: 34px;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+/* Override form button styles for captcha refresh */
+.consultation__form form .captcha-refresh,
+.services__appoinment form .captcha-refresh,
+.contact__form form .captcha-refresh,
+.blog__details__comment form .captcha-refresh {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  padding: 0;
+  display: flex;
+}
+
+/* Preloder */
+#preloder {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 999999;
+  background: radial-gradient(circle at 18% 20%, #d2eef4 0%, #eff8fb 35%, #e5f2f7 100%);
+  overflow: hidden;
+}
+
+.loader {
+  width: 96px;
+  height: 96px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin-top: -48px;
+  margin-left: -48px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(13, 85, 98, 0.18), inset 0 0 0 1px rgba(13, 85, 98, 0.1);
+  animation: loaderPulse 1.45s ease-in-out infinite;
+  -webkit-animation: loaderPulse 1.45s ease-in-out infinite;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+  }
+
+  &::before {
+    width: 18px;
+    height: 56px;
+    border-radius: 5px;
+    background: linear-gradient(180deg, #15a8bf 0%, #0d7d90 100%);
+    box-shadow: 0 0 0 6px rgba(21, 168, 191, 0.12);
+  }
+
+  &::after {
+    width: 56px;
+    height: 18px;
+    border-radius: 5px;
+    background: linear-gradient(90deg, #15a8bf 0%, #0d7d90 100%);
+    box-shadow: 0 0 0 6px rgba(21, 168, 191, 0.12);
+    animation: loaderHeartbeat 1.1s ease-in-out infinite;
+    -webkit-animation: loaderHeartbeat 1.1s ease-in-out infinite;
+  }
+}
+
+#preloder::before,
+#preloder::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 50%;
+  border: 2px solid rgba(19, 162, 183, 0.32);
+  transform: translate(-50%, -50%);
+  -webkit-transform: translate(-50%, -50%);
+  animation: loaderRing 1.7s ease-out infinite;
+  -webkit-animation: loaderRing 1.7s ease-out infinite;
+}
+
+#preloder::before {
+  width: 128px;
+  height: 128px;
+}
+
+#preloder::after {
+  width: 172px;
+  height: 172px;
+  animation-delay: .4s;
+  -webkit-animation-delay: .4s;
+}
+
+@keyframes loaderPulse {
+  0% {
+    -webkit-transform: scale(0.95);
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+
+  40% {
+    -webkit-transform: scale(1);
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    -webkit-transform: scale(0.95);
+    transform: scale(0.95);
+    opacity: 0.9;
+  }
+}
+
+@keyframes loaderHeartbeat {
+  0% {
+    transform: translate(-50%, -50%) scaleX(1);
+    -webkit-transform: translate(-50%, -50%) scaleX(1);
+  }
+
+  25% {
+    transform: translate(-50%, -50%) scaleX(1.1);
+    -webkit-transform: translate(-50%, -50%) scaleX(1.1);
+  }
+
+  50% {
+    transform: translate(-50%, -50%) scaleX(0.95);
+    -webkit-transform: translate(-50%, -50%) scaleX(0.95);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scaleX(1);
+    -webkit-transform: translate(-50%, -50%) scaleX(1);
+  }
+}
+
+@keyframes loaderRing {
+  0% {
+    transform: translate(-50%, -50%) scale(0.72);
+    -webkit-transform: translate(-50%, -50%) scale(0.72);
+    opacity: 0.72;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(1.22);
+    -webkit-transform: translate(-50%, -50%) scale(1.22);
+    opacity: 0;
+  }
+}
+
+@-webkit-keyframes loaderPulse {
+  0% {
+    -webkit-transform: scale(0.95);
+    opacity: 0.9;
+  }
+
+  40% {
+    -webkit-transform: scale(1);
+    opacity: 1;
+  }
+
+  100% {
+    -webkit-transform: scale(0.95);
+    opacity: 0.9;
+  }
+}
+
+@-webkit-keyframes loaderHeartbeat {
+  0% {
+    -webkit-transform: translate(-50%, -50%) scaleX(1);
+  }
+
+  25% {
+    -webkit-transform: translate(-50%, -50%) scaleX(1.1);
+  }
+
+  50% {
+    -webkit-transform: translate(-50%, -50%) scaleX(0.95);
+  }
+
+  100% {
+    -webkit-transform: translate(-50%, -50%) scaleX(1);
+  }
+}
+
+@-webkit-keyframes loaderRing {
+  0% {
+    -webkit-transform: translate(-50%, -50%) scale(0.72);
+    opacity: 0.72;
+  }
+
+  100% {
+    -webkit-transform: translate(-50%, -50%) scale(1.22);
+    opacity: 0;
+  }
+}
